@@ -1,0 +1,362 @@
+import { useState } from 'react';
+import Header from './components/Header';
+import Hero from './components/Hero';
+import ProductGrid from './components/ProductGrid';
+import Cart from './components/Cart';
+import Footer from './components/Footer';
+
+export default function App() {
+  const [cartItems, setCartItems] = useState<Array<{
+    id: number;
+    name: string;
+    price: number;
+    quantity: number;
+  }>>([]);
+  const [showCart, setShowCart] = useState(false);
+
+  const products = [
+    {
+      id: 1,
+      name: 'Queimador Termogênico Ultra',
+      price: 29.90,
+      image: '/images/produto-1-queimador.jpg',
+      description: 'Queimador potente que acelera o metabolismo e aumenta a queima de gordura. Com cafeína concentrada e ingredientes naturais termogênicos.',
+      benefits: [
+        'Acelera metabolismo em até 30%',
+        'Aumenta energia e disposição',
+        'Reduz apetite',
+        'Suplemento 100% natural'
+      ],
+      rating: 4.8
+    },
+    {
+      id: 2,
+      name: 'Fibra Nutricional Supreme',
+      price: 15.90,
+      image: '/images/produto-2-fibras.jpg',
+      description: 'Fibras solúveis e insolúveis que controlam o apetite e melhoram a digestão. Ideal para incluir em qualquer refeição.',
+      benefits: [
+        'Controla apetite naturalmente',
+        'Melhora digestão',
+        'Rico em nutrientes',
+        'Sem glúten'
+      ],
+      rating: 4.6
+    },
+    {
+      id: 3,
+      name: 'Colágeno Emagrecedor Beauty',
+      price: 24.90,
+      image: '/images/produto-3-collagen.jpg',
+      description: 'Colágeno hidrolisado com tecnologia anti-envelhecimento. Além de emagrecer, tonifica a pele e fortalece articulações.',
+      benefits: [
+        'Reduz medidas e peso',
+        'Melhora elasticidade da pele',
+        'Fortalece cabelo e unhas',
+        'Hipoalergênico'
+      ],
+      rating: 4.9
+    },
+    {
+      id: 4,
+      name: 'Chá Verde Emagrecedor Premium',
+      price: 12.90,
+      image: '/images/produto-4-cha.jpg',
+      description: 'Blend premium de chá verde, gengibre e gengibre. Queima gordura naturalmente com antioxidantes poderosos.',
+      benefits: [
+        'Antioxidantes naturais',
+        'Acelera metabolismo',
+        'Reduz inchaço',
+        'Melhora disposição'
+      ],
+      rating: 4.7
+    },
+    {
+      id: 5,
+      name: 'L-Carnitina Turbo Queima',
+      price: 22.90,
+      image: '/images/produto-5-carnitina.jpg',
+      description: 'L-Carnitina de grau farmacêutico que transforma gordura em energia. Ideal para treinos intensos e emagrecimento.',
+      benefits: [
+        'Queima gordura corporal',
+        'Aumenta resistência',
+        'Melhora performance',
+        'Testado clinicamente'
+      ],
+      rating: 4.7
+    },
+    {
+      id: 6,
+      name: 'Garcínia Cambógia 95%',
+      price: 18.90,
+      image: '/images/produto-6-garcinia.jpg',
+      description: 'Garcínia Cambógia com 95% de HCA. Bloqueia produção de gordura e reduz apetite significativamente.',
+      benefits: [
+        'Bloqueia formação de gordura',
+        'Reduz apetite naturalmente',
+        'Melhora humor',
+        'Sem efeitos colaterais'
+      ],
+      rating: 4.6
+    },
+    {
+      id: 7,
+      name: 'Cafeína Pura Energy 200mg',
+      price: 14.90,
+      image: '/images/produto-7-cafeina.jpg',
+      description: 'Cafeína pura concentrada 200mg para máxima energia e foco. Perfeita para pré-treino e termogênese.',
+      benefits: [
+        'Máxima energia',
+        'Aumenta foco mental',
+        'Acelera metabolismo',
+        'Rápida absorção'
+      ],
+      rating: 4.5
+    },
+    {
+      id: 8,
+      name: 'CLA - Ácido Linoleico',
+      price: 26.90,
+      image: '/images/produto-8-cla.jpg',
+      description: 'CLA concentrado para redução de gordura localizada. Aumenta massa magra enquanto emagrece.',
+      benefits: [
+        'Reduz gordura localizada',
+        'Aumenta massa muscular',
+        'Melhora definição',
+        'Origem natural'
+      ],
+      rating: 4.8
+    },
+    {
+      id: 9,
+      name: 'Whey Protein Zero Açúcar',
+      price: 19.90,
+      image: '/images/produto-9-whey.jpg',
+      description: 'Whey protein isolado premium sem açúcar. Acelera metabolismo e tonifica músculos.',
+      benefits: [
+        'Reduz apetite',
+        'Aumenta saciedade',
+        'Acelera metabolismo',
+        'Rico em proteína'
+      ],
+      rating: 4.7
+    },
+    {
+      id: 10,
+      name: 'Termogênico Green Tea 500mg',
+      price: 16.90,
+      image: '/images/produto-10-greentea.jpg',
+      description: 'Extrato concentrado de chá verde com EGCG poderoso. Queima gordura 24 horas por dia.',
+      benefits: [
+        'Queima gordura contínua',
+        'Antioxidantes potentes',
+        'Suporta digestão',
+        'Energia natural'
+      ],
+      rating: 4.6
+    },
+    {
+      id: 11,
+      name: 'Gengibre + Canela Termogênica',
+      price: 11.90,
+      image: '/images/produto-11-gengibre.jpg',
+      description: 'Blend natural de gengibre e canela que aquece o corpo e acelera queima de gordura.',
+      benefits: [
+        'Acelera metabolismo',
+        'Reduz inflamação',
+        'Melhora circulação',
+        '100% natural'
+      ],
+      rating: 4.5
+    },
+    {
+      id: 12,
+      name: 'Psyllium Fibra Milagrosa',
+      price: 13.90,
+      image: '/images/produto-12-psyllium.jpg',
+      description: 'Fibra psyllium pura que promove saciedade e limpeza intestinal profunda.',
+      benefits: [
+        'Máxima saciedade',
+        'Limpeza intestinal',
+        'Reduz apetite',
+        'Melhora digestão'
+      ],
+      rating: 4.7
+    },
+    {
+      id: 13,
+      name: 'Glucomanana Super Saciedade',
+      price: 17.90,
+      image: '/images/produto-13-glucomanana.jpg',
+      description: 'Glucomanana que expande no estômago promovendo saciedade por horas.',
+      benefits: [
+        'Saciedade por 4-6 horas',
+        'Controla apetite',
+        'Melhora digestão',
+        'Vegano e natural'
+      ],
+      rating: 4.6
+    },
+    {
+      id: 14,
+      name: 'Conjugado Linoleico CLA Plus',
+      price: 21.90,
+      image: '/images/produto-14-claplus.jpg',
+      description: 'CLA com adição de MCT para potencializar queima de gordura abdominal.',
+      benefits: [
+        'Queima gordura visceral',
+        'Energia rápida',
+        'Tonifica músculos',
+        'Suportado por ciência'
+      ],
+      rating: 4.8
+    },
+    {
+      id: 15,
+      name: 'Spirulina Superfood Slim',
+      price: 23.90,
+      image: '/images/produto-15-spirulina.jpg',
+      description: 'Spirulina orgânica premium com alta concentração de proteína e nutrientes.',
+      benefits: [
+        'Proteína completa',
+        'Detoxificação natural',
+        'Suporta imunidade',
+        'Alga orgânica pura'
+      ],
+      rating: 4.7
+    },
+    {
+      id: 16,
+      name: 'Chá Branco Detox Premium',
+      price: 14.90,
+      image: '/images/produto-16-chabranco.jpg',
+      description: 'Chá branco antioxidante que desintoxica e acelera metabolismo naturalmente.',
+      benefits: [
+        'Antioxidantes potentes',
+        'Desintoxica corpo',
+        'Queima gordura',
+        'Melhora pele'
+      ],
+      rating: 4.6
+    },
+    {
+      id: 17,
+      name: 'Extrato de Café Verde',
+      price: 19.90,
+      image: '/images/produto-17-cafeVerde.jpg',
+      description: 'Grãos de café verde com ácido clorogênico. Queima gordura sem cafeína excessiva.',
+      benefits: [
+        'Queima gordura natural',
+        'Menos cafeína que café',
+        'Antioxidantes',
+        'Clínico comprovado'
+      ],
+      rating: 4.7
+    },
+    {
+      id: 18,
+      name: 'Metabolismo Acelerado MAX',
+      price: 25.90,
+      image: '/images/produto-18-metabolismo.jpg',
+      description: 'Fórmula completa com vitaminas B que acelera o metabolismo 24/7.',
+      benefits: [
+        'Energia o dia todo',
+        'Queima contínua',
+        'Melhora foco',
+        'Vitaminas essenciais'
+      ],
+      rating: 4.8
+    },
+    {
+      id: 19,
+      name: 'Chitosan Bloqueador de Gordura',
+      price: 20.90,
+      image: '/images/produto-19-chitosan.jpg',
+      description: 'Chitosan que bloqueia absorção de gordura nas refeições principais.',
+      benefits: [
+        'Bloqueia gordura',
+        'Reduz colesterol',
+        'Melhora digestão',
+        'Extraído de frutos do mar'
+      ],
+      rating: 4.6
+    },
+    {
+      id: 20,
+      name: 'Kit Emagrecimento Completo',
+      price: 49.90,
+      image: '/images/produto-20-kit.jpg',
+      description: 'Kit com 4 produtos best-sellers para emagrecimento acelerado e garantido.',
+      benefits: [
+        'Economia de R$50',
+        '4 produtos potentes',
+        'Máxima eficiência',
+        'Frete grátis incluído'
+      ],
+      rating: 4.9
+    }
+  ];
+
+  const addToCart = (productId: number) => {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+
+    setCartItems(prev => {
+      const existingItem = prev.find(item => item.id === productId);
+      if (existingItem) {
+        return prev.map(item =>
+          item.id === productId
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+      return [...prev, {
+        id: productId,
+        name: product.name,
+        price: product.price,
+        quantity: 1
+      }];
+    });
+  };
+
+  const removeFromCart = (productId: number) => {
+    setCartItems(prev => prev.filter(item => item.id !== productId));
+  };
+
+  const updateQuantity = (productId: number, quantity: number) => {
+    if (quantity <= 0) {
+      removeFromCart(productId);
+    } else {
+      setCartItems(prev =>
+        prev.map(item =>
+          item.id === productId
+            ? { ...item, quantity }
+            : item
+        )
+      );
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-white flex flex-col">
+      <Header cartCount={cartItems.length} onCartClick={() => setShowCart(!showCart)} />
+      
+      {showCart ? (
+        <Cart
+          items={cartItems}
+          products={products}
+          onRemove={removeFromCart}
+          onUpdateQuantity={updateQuantity}
+          onClose={() => setShowCart(false)}
+        />
+      ) : (
+        <>
+          <Hero />
+          <ProductGrid products={products} onAddToCart={addToCart} />
+        </>
+      )}
+      
+      <Footer />
+    </div>
+  );
+}
